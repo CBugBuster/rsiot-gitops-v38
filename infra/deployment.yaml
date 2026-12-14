@@ -32,7 +32,7 @@ spec:
       terminationGracePeriodSeconds: 15
       containers:
         - name: devices
-          image: ghcr.io/cbugbuster/devices:bootstrap
+          image: ghcr.io/cbugbuster/devices:ed241abc106070fa17fea553d417c0d6ce30820b
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
