@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitops-demo
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: lab07-demo
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CBugBuster/rsiot-gitops-v38.git
+    targetRevision: main
+    path: demo-infra
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

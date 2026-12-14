@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devices-gitops
+  namespace: argocd
+  labels:
+    org.bstu.course: RSIOT
+    org.bstu.variant: "38"
+    org.bstu.slug: 230249-v38
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CBugBuster/rsiot-gitops-v38.git
+    targetRevision: main
+    path: infra
+    directory:
+      recurse: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops38
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - PruneLast=true
