@@ -46,7 +46,7 @@ class DevicesHandler(BaseHTTPRequestHandler):
                 "variant": STU_VARIANT,
                 "student_id": STU_ID,
                 "pod": os.getenv("POD_NAME", "local"),
-                "message": "SmartHome devices service is running",
+                "message": "SmartHome devices service is running (CI/CD release 2)",
             })
             return
         if path == "/health/live":
